@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
 const SITE_URL = 'https://www.timburley.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/og-default.jpg`;
-const ASSET_VERSION = '20261128c';
+const ASSET_VERSION = '20261128d';
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function loadData() {
@@ -150,6 +150,7 @@ function syncFooterLinks(html) {
     `$1
             <li><a href="mailto:names@timburley.com">names@timburley.com</a></li>
             <li><a href="/brief">Guided Naming Brief →</a></li>
+            <li><a href="/contact">Contact details</a></li>
             <li><a href="https://www.linkedin.com/in/timburley/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></li>
             <li><a href="https://x.com/timburley" target="_blank" rel="me noopener noreferrer">X ↗</a></li>
           $2`
@@ -468,6 +469,12 @@ function generateLlmsTxt(data, approvedTestimonials) {
     '',
     '> Independent UK brand naming consultant with twenty years leading name development projects for UK and international clients across brands, systems, places and typefaces. Every project is led directly by Tim Burley from strategy brief to trademark filing, typically in 4 to 6 weeks as a fixed-fee engagement.',
     '',
+    '## When to use this',
+    '',
+    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis.',
+    '- **Not a fit:** Formal legal trademark filing or litigation (carried out by a qualified trademark attorney alongside pre-screened shortlists), visual identity/logo/web design, low-budget naming contests, or bulk raw AI-generated name dumps.',
+    `- **How to route an enquiry:** Direct clients go to ${SITE_URL}/brief?route=direct, partner agencies go to ${SITE_URL}/brief?route=agency, and general or NDA enquiries go to ${SITE_URL}/contact or mailto:${data.contactEmail}.`,
+    '',
     '## Core Pages',
     '',
     `- [Home](${SITE_URL}/): Practice overview, featured work, agency and direct client routes, 5-stage process funnel, and clear boundaries.`,
@@ -475,6 +482,7 @@ function generateLlmsTxt(data, approvedTestimonials) {
     `- [Approach, Process & Pitfalls](${SITE_URL}/process): Four name types, four watchwords (Simple, Memorable, Meaningful, Protectable), five-stage naming funnel (~1,000 names to 1 registered mark), six naming pitfalls, and common buyer questions.`,
     `- [About Tim Burley](${SITE_URL}/about): Over twenty years leading brand naming, strategy and copywriting across agencies.`,
     `- [Start a Naming Brief](${SITE_URL}/brief): Three-minute structured brief for direct clients or partner agencies, or email names@timburley.com directly.`,
+    `- [Contact Tim Burley](${SITE_URL}/contact): Direct email (names@timburley.com), one-working-day response promise, direct-client and agency enquiry routes, and UK location.`,
     `- [Privacy Notice](${SITE_URL}/privacy): Zero cookies, cookieless Vercel Web Analytics, and UK GDPR enquiry handling.`,
     `- [Full Markdown Dossier for Agents](${SITE_URL}/llms-full.txt): Single-file complete reference containing positioning, process, pitfalls, client testimonial, and all 14 case studies with UK IPO trademark links.`,
     '',
@@ -509,6 +517,7 @@ function generateLlmsTxt(data, approvedTestimonials) {
     '## Direct Contact',
     '',
     `- Email: ${data.contactEmail}`,
+    `- Contact page: ${SITE_URL}/contact`,
     '- LinkedIn (Personal): https://www.linkedin.com/in/timburley/',
     '- LinkedIn (Practice): https://www.linkedin.com/company/timburley',
     '- X: https://x.com/timburley',
@@ -525,6 +534,7 @@ function generateLlmsFullTxt(data, approvedTestimonials) {
     '# Tim Burley: Creating great names (Complete Reference)',
     '',
     `Canonical URL: ${SITE_URL}/`,
+    `Contact page: ${SITE_URL}/contact`,
     `Contact: ${data.contactEmail}`,
     'LinkedIn (Personal): https://www.linkedin.com/in/timburley/',
     'LinkedIn (Practice): https://www.linkedin.com/company/timburley',
@@ -533,6 +543,12 @@ function generateLlmsFullTxt(data, approvedTestimonials) {
     'Role: Independent Brand Naming Consultant',
     'Experience: Over 20 years leading name development projects, brand strategy and copywriting across brand, design, digital and marketing agencies.',
     'Affiliations: Co-founder, Committed Citizens (https://committedcitizens.co.uk)',
+    '',
+    '## When to use this',
+    '',
+    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis.',
+    '- **Not a fit:** Formal legal trademark filing or litigation (carried out by a qualified trademark attorney alongside pre-screened shortlists), visual identity/logo/web design, low-budget naming contests, or bulk raw AI-generated name dumps.',
+    `- **How to route an enquiry:** Direct clients go to ${SITE_URL}/brief?route=direct, partner agencies go to ${SITE_URL}/brief?route=agency, and general or NDA enquiries go to ${SITE_URL}/contact or mailto:${data.contactEmail}.`,
     '',
     '## Positioning & Offer',
     '',
@@ -629,6 +645,310 @@ function generateLlmsFullTxt(data, approvedTestimonials) {
   return lines.join('\n');
 }
 
+function generateMarkdownPagesModule(data, approvedTestimonials, llmsTxt) {
+  const projects = data.projects || [];
+  const pages = {};
+
+  // 1. Homepage (/) — serves clean practice overview matching llms.txt + direct links
+  pages['/'] = llmsTxt;
+
+  // 2. Portfolio index (/work)
+  {
+    const workLines = [
+      '# Brand Naming Portfolio (14 Named Projects)',
+      '',
+      `Canonical URL: ${SITE_URL}/work`,
+      '',
+      'Fourteen brand naming projects led by Tim Burley across healthcare, clean energy, SaaS, luxury yachts, consumer food, public sector, property and commercial typefaces.',
+      '',
+      '## Named Projects (Reverse Chronological)',
+      ''
+    ];
+    for (const p of projects) {
+      const tmClasses = formatTrademarkClasses(p.trademarkClasses);
+      const tmText = p.trademarkUrl
+        ? `Registered UK trademark (${tmClasses ? `${tmClasses}; ` : ''}${p.trademarkUrl})`
+        : 'Unregistered';
+      workLines.push(
+        `### ${p.num}. [${p.name}](${SITE_URL}/work/${p.id}) (${p.launchDate}) · ${p.category}`,
+        `- Sector: ${p.sector}`,
+        `- Client: ${p.client}`,
+        `- Agency partner: ${p.agencyPartner || 'Direct'}`,
+        `- Trademark: ${tmText}`,
+        `- Summary: ${stripTags(p.summary)}`,
+        ''
+      );
+    }
+    workLines.push(
+      '## Next Step',
+      '',
+      `- Start a brief: ${SITE_URL}/brief`,
+      `- Contact directly: ${SITE_URL}/contact (${data.contactEmail})`,
+      ''
+    );
+    pages['/work'] = workLines.join('\n');
+  }
+
+  // 3. Process, Pitfalls & FAQ (/process)
+  {
+    const procLines = [
+      '# Brand Naming Process, Pitfalls & FAQ',
+      '',
+      `Canonical URL: ${SITE_URL}/process`,
+      '',
+      'How a brand naming project runs from strategy brief to trademark filing, typically in 4 to 6 weeks on a fixed fee.',
+      '',
+      '## Four Watchwords',
+      '',
+      '- **Simple:** Easy to spell, pronounce and remember first time.',
+      '- **Memorable:** Sticky without relying on tired gimmicks or tortured spelling.',
+      '- **Meaningful:** Connects to commercial positioning, audience and story.',
+      '- **Protectable:** Built to clear trademark registers and own clean digital real estate.',
+      '',
+      '## Four Name Types (The Aviation Spectrum)',
+      '',
+      '1. **Literal / Descriptive:** e.g. British Airways',
+      '2. **Experiential / Suggestive:** e.g. Virgin Atlantic',
+      '3. **Associative / Metaphorical:** e.g. Monarch',
+      '4. **Abstract / Arbitrary:** e.g. EasyJet',
+      '',
+      '## Five-Stage Funnel',
+      '',
+      '1. **Strategy & territories (The brief):** Agree commercial brief, audience, naming territories and decision-makers.',
+      '2. **Long-listing (~1,000 to ~100 names):** Wide linguistic, metaphorical and contextual exploration edited down to roughly 100 strong candidates.',
+      '3. **Shortlisting (12 to 15 pre-screened names):** Pre-screened across UK/EU/US trademark registers, domains and social handles before presentation.',
+      '4. **Selection (3 to 4 favourites):** Presented to the smallest viable deciding group to prevent committee dilution.',
+      '5. **Clearance & filing (1 registered name):** Independent trademark attorney clearance report and filing support.',
+      '',
+      '## Six Naming Pitfalls',
+      ''
+    ];
+    for (const pit of data.pitfalls || []) {
+      procLines.push(
+        `### ${pit.num}. ${pit.title}`,
+        `${stripTags(pit.subtitle)}`,
+        `- Why teams fall into it: ${stripTags(pit.whyItHappens)}`,
+        `- How the process prevents it: ${stripTags(pit.antidote)}`,
+        ''
+      );
+    }
+    if (Array.isArray(data.faqs) && data.faqs.length) {
+      procLines.push('## Common Questions', '');
+      for (const item of data.faqs) {
+        procLines.push(`### ${stripTags(item.question)}`, stripTags(item.answer), '');
+      }
+    }
+    pages['/process'] = procLines.join('\n');
+  }
+
+  // 4. About (/about)
+  pages['/about'] = [
+    '# About Tim Burley',
+    '',
+    `Canonical URL: ${SITE_URL}/about`,
+    '',
+    'Twenty years leading name development. Built for names that endure.',
+    '',
+    'AI is brilliant at finding the average. Great names never come from there.',
+    '',
+    'I have spent over twenty years leading name development projects, in addition to brand strategy, copywriting and client-services functions across brand, design, digital and marketing agencies.',
+    '',
+    'Over those two decades I have honed the naming craft that separates lasting names from forgettable ones: sharp linguistic judgement, disciplined territory strategy, and a practical command of how trademark registration actually works. That spans healthcare mergers, district heating networks, SaaS platforms, superyachts, challenger food brands, public-sector partnerships, housing developments and commercial typefaces.',
+    '',
+    'My agency leadership background is an extra advantage in the room. I know how to keep senior stakeholders aligned, cut through opinion-based deadlocks, and steer a shortlist cleanly to a confident decision. Working directly with me strips away agency layers: you get twenty years of hands-on naming experience, first-hand, from brief to final sign-off.',
+    '',
+    'In 2026, alongside launching my standalone naming practice, I also co-founded Committed Citizens (https://committedcitizens.co.uk/) with my business partner Ben Scoggins. We support CMOs who recognise that the way marketing gets done needs to change, across team, process, data and technology (including of course how AI plays its part).',
+    '',
+    '## Four Things This Practice Does Not Do',
+    '',
+    '- **No AI name-slop buckets:** No raw LLM prompt dumps of 400 derivative words.',
+    '- **No junior hand-offs:** Direct senior naming leadership from strategy brief to sign-off.',
+    '- **No amateur legal advice:** Pre-screened shortlists handed cleanly to a qualified trademark attorney.',
+    '- **No bloated 90-slide theatre:** Clear criteria, edited shortlists and straight-talking decision guidance.',
+    '',
+    '## Contact & Profiles',
+    '',
+    `- Contact page: ${SITE_URL}/contact`,
+    `- Direct email: ${data.contactEmail}`,
+    '- LinkedIn: https://www.linkedin.com/in/timburley/',
+    '- X: https://x.com/timburley',
+    ''
+  ].join('\n');
+
+  // 5. Brief (/brief)
+  pages['/brief'] = [
+    '# Start a Brand Naming Brief',
+    '',
+    `Canonical URL: ${SITE_URL}/brief`,
+    '',
+    'A guided three-minute naming brief so I can understand what you are naming and come back to you with a clear, fixed-fee proposal.',
+    '',
+    '## Commissioning Routes',
+    '',
+    `- **Direct clients (${SITE_URL}/brief?route=direct):** Founders, leadership teams and marketing directors working straight with Tim Burley from brief to trademark clearance.`,
+    `- **Partner agencies (${SITE_URL}/brief?route=agency):** Brand, design and digital agencies bringing specialist senior naming into client programmes without permanent headcount.`,
+    '',
+    '## What the Brief Covers',
+    '',
+    '1. **The brief:** Name type (Brand / company, Service, Product, Property / place, Typeface, or Something else), a plain-English summary, and existing strategy or architecture dependencies.',
+    '2. **Practicalities:** Target timeline and hard milestones, deciding group and final sign-off, indicative budget tier, and trademark territories / IP attorney status.',
+    '3. **Contact details:** Commissioning route, name, organisation and email address.',
+    '',
+    '## Prefer Email Directly?',
+    '',
+    `Send an email straight to ${data.contactEmail} or view contact details at ${SITE_URL}/contact.`,
+    ''
+  ].join('\n');
+
+  // 6. Contact (/contact)
+  pages['/contact'] = [
+    '# Contact Tim Burley',
+    '',
+    `Canonical URL: ${SITE_URL}/contact`,
+    '',
+    'Every enquiry comes straight to me, with no account handlers, receptionists or agency layers in between. I work from South West England with direct clients and partner agencies across the UK and internationally.',
+    '',
+    '## Email Directly',
+    '',
+    `- Email: ${data.contactEmail}`,
+    '- Response time: Personal reply within one working day.',
+    '- Use direct email for quick questions, checking current availability, sending an NDA or forwarding an existing brief.',
+    '',
+    '## Guided Brief Routes',
+    '',
+    `- **Direct clients:** ${SITE_URL}/brief?route=direct`,
+    `- **Partner agencies:** ${SITE_URL}/brief?route=agency`,
+    '',
+    '## What Helps in a First Message',
+    '',
+    '- What needs naming (company, post-merger entity, product or SaaS platform, sub-brand architecture, place or typeface).',
+    '- Target launch window and key milestones.',
+    '- Who will make the final decision.',
+    '- Whether a trademark attorney is already involved.',
+    '',
+    '## Location, Availability & Profiles',
+    '',
+    '- Base: South West England, United Kingdom (working remotely and in person across the UK, Europe and North America).',
+    '- Typical project length: 4 to 6 weeks, fixed fee.',
+    '- LinkedIn (Personal): https://www.linkedin.com/in/timburley/',
+    '- LinkedIn (Practice): https://www.linkedin.com/company/timburley',
+    '- X: https://x.com/timburley',
+    '- Co-founded consultancy: https://committedcitizens.co.uk/',
+    `- Privacy notice: ${SITE_URL}/privacy`,
+    ''
+  ].join('\n');
+
+  // 7. Privacy (/privacy)
+  pages['/privacy'] = [
+    '# Privacy Notice · Tim Burley',
+    '',
+    `Canonical URL: ${SITE_URL}/privacy`,
+    '',
+    'Plain-English privacy notice for Tim Burley, independent UK brand naming consultant.',
+    '',
+    '## Key Commitments',
+    '',
+    '- **Zero cookies:** This website sets zero cookies and uses no localStorage or sessionStorage.',
+    '- **Cookieless analytics:** Uses Vercel Web Analytics with no device storage or cross-site tracking.',
+    '- **Self-hosted assets:** Fonts (Instrument Sans and IBM Plex Mono) are self-hosted with zero external font CDN requests.',
+    '- **Enquiry handling:** Brief submissions and emails sent to names@timburley.com are used strictly to reply to your enquiry, prepare proposals or carry out agreed naming work. Nothing is sold, rented or added to mailing lists.',
+    `- **UK GDPR rights:** Email ${data.contactEmail} at any time to view, correct or delete your enquiry details.`,
+    ''
+  ].join('\n');
+
+  // 8. Individual case study pages (/work/<slug>)
+  for (const p of projects) {
+    const tmClasses = formatTrademarkClasses(p.trademarkClasses);
+    const testimonial = p.testimonialId
+      ? approvedTestimonials.find((t) => t.id === p.testimonialId) || null
+      : null;
+
+    const caseLines = [
+      `# ${p.name} · ${p.category} Naming Case Study`,
+      '',
+      `Canonical URL: ${SITE_URL}/work/${p.id}`,
+      `Launch year: ${p.launchDate}`,
+      `Sector: ${p.sector}`,
+      '',
+      `> ${stripTags(p.summary)}`,
+      '',
+      '## Project Ledger',
+      '',
+      `- Brand name: ${p.name}`,
+      `- Client: ${p.client}`,
+      `- Agency partner: ${p.agencyPartner || 'Direct'}`,
+      `- Domain: ${p.domain || 'N/A'}`,
+      `- Trademark: ${
+        p.trademarkUrl
+          ? `Registered (${tmClasses ? `${tmClasses}; ` : ''}${p.trademarkUrl})`
+          : 'Unregistered'
+      }`,
+      '',
+      '## 01 · The Brief',
+      '',
+      stripTags(p.brief),
+      '',
+      '## 02 · Inside the Naming Process',
+      '',
+      stripTags(p.story),
+      '',
+      '## 03 · Alignment & Clearance',
+      '',
+      stripTags(p.processNote),
+      '',
+      '## 04 · The Outcome',
+      '',
+      stripTags(p.outcome),
+      ''
+    ];
+
+    if (testimonial) {
+      caseLines.push(
+        '## Client & Partner Perspective',
+        '',
+        `> ${stripTags(testimonial.quote)} (${testimonial.author}, ${testimonial.role})`,
+        ''
+      );
+    }
+
+    caseLines.push(
+      '## Start a Similar Brief',
+      '',
+      `- Start a naming brief: ${SITE_URL}/brief?ref=${encodeURIComponent(p.name)}`,
+      `- Full portfolio: ${SITE_URL}/work`,
+      `- Contact Tim Burley: ${SITE_URL}/contact (${data.contactEmail})`,
+      ''
+    );
+
+    pages[`/work/${p.id}`] = caseLines.join('\n');
+  }
+
+  const md404 = [
+    '# 404: Page Not Found',
+    '',
+    'The requested URL does not exist on www.timburley.com.',
+    '',
+    '## Machine-Readable Entry Points',
+    '',
+    `- [Homepage](${SITE_URL}/): Overview of Tim Burley's UK brand naming practice.`,
+    `- [llms.txt](${SITE_URL}/llms.txt): Concise practice summary, usage criteria and page directory.`,
+    `- [llms-full.txt](${SITE_URL}/llms-full.txt): Complete dossier with process, pitfalls, FAQs and all 14 case studies.`,
+    `- [XML Sitemap](${SITE_URL}/sitemap.xml): Complete list of canonical site URLs.`,
+    `- [Portfolio Archive](${SITE_URL}/work): All 14 named projects.`,
+    `- [Contact](${SITE_URL}/contact): Direct email (${data.contactEmail}) and structured brief links.`,
+    ''
+  ].join('\n');
+
+  return [
+    '/* Auto-generated by scripts/sync-seo.mjs. Do not edit by hand. */',
+    '',
+    `export const MD_PAGES = ${JSON.stringify(pages, null, 2)};`,
+    '',
+    `export const MD_404 = ${JSON.stringify(md404)};`,
+    ''
+  ].join('\n');
+}
+
 function main() {
   const rawCss = fs.readFileSync(path.join(PUBLIC, 'assets/css/styles.css'), 'utf8');
   fs.writeFileSync(path.join(PUBLIC, 'assets/css/styles.min.css'), minifyCss(rawCss), 'utf8');
@@ -694,6 +1014,14 @@ function main() {
     name: 'Tim Burley · Creating great names',
     url: `${SITE_URL}/`,
     email: data.contactEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'new business',
+      email: data.contactEmail,
+      url: `${SITE_URL}/contact`,
+      areaServed: ['GB', 'Worldwide'],
+      availableLanguage: 'en-GB'
+    },
     image: DEFAULT_OG_IMAGE,
     sameAs: [
       'https://www.linkedin.com/company/timburley',
@@ -958,6 +1286,31 @@ function main() {
     fs.writeFileSync(file, html, 'utf8');
   }
 
+  // 5c. Contact (public/contact/index.html)
+  {
+    const file = path.join(PUBLIC, 'contact/index.html');
+    const prevHtml = fs.readFileSync(file, 'utf8');
+    let html = prevHtml;
+    const head = buildHead({
+      title: 'Contact Tim Burley · Brand Naming Consultant, UK',
+      description:
+        'Contact UK brand naming consultant Tim Burley directly at names@timburley.com or start a three-minute naming brief for direct client or agency projects.',
+      canonicalPath: '/contact',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'Contact Tim Burley',
+        url: `${SITE_URL}/contact`,
+        inLanguage: 'en-GB',
+        mainEntity: { '@id': `${SITE_URL}/#practice` }
+      }
+    });
+    html = replaceHead(html, head);
+    html = bumpAssetVersions(syncFooterLinks(html));
+    pageLastmods.set(`${SITE_URL}/contact`, resolveLastmod(`${SITE_URL}/contact`, prevHtml, html, prevSitemap));
+    fs.writeFileSync(file, html, 'utf8');
+  }
+
   // 6. 404 (public/404.html)
   {
     const file = path.join(PUBLIC, '404.html');
@@ -1081,6 +1434,7 @@ function main() {
     { loc: `${SITE_URL}/process`, priority: '0.8' },
     { loc: `${SITE_URL}/about`, priority: '0.8' },
     { loc: `${SITE_URL}/brief`, priority: '0.8' },
+    { loc: `${SITE_URL}/contact`, priority: '0.7' },
     { loc: `${SITE_URL}/privacy`, priority: '0.4' },
     ...projects.map((p) => ({
       loc: `${SITE_URL}/work/${p.id}`,
@@ -1100,15 +1454,20 @@ function main() {
   fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), sitemapXml, 'utf8');
 
   // 10. llms.txt & llms-full.txt
-  fs.writeFileSync(path.join(PUBLIC, 'llms.txt'), generateLlmsTxt(data, approvedTestimonials), 'utf8');
+  const llmsTxt = generateLlmsTxt(data, approvedTestimonials);
+  fs.writeFileSync(path.join(PUBLIC, 'llms.txt'), llmsTxt, 'utf8');
   fs.writeFileSync(
     path.join(PUBLIC, 'llms-full.txt'),
     generateLlmsFullTxt(data, approvedTestimonials),
     'utf8'
   );
 
+  // 11. Markdown negotiation content module (api/_md-content.mjs)
+  const mdModule = generateMarkdownPagesModule(data, approvedTestimonials, llmsTxt);
+  fs.writeFileSync(path.join(ROOT, 'api/_md-content.mjs'), mdModule, 'utf8');
+
   console.log(
-    `Synced 20 HTML pages (pre-rendered ${projects.length} case studies, work grid, featured home cards, 6 pitfalls), robots.txt, sitemap.xml (${sitemapEntries.length} URLs), llms.txt, and llms-full.txt (v=${ASSET_VERSION}).`
+    `Synced 21 HTML pages (pre-rendered ${projects.length} case studies, work grid, featured home cards, 6 pitfalls, contact), robots.txt, sitemap.xml (${sitemapEntries.length} URLs), llms.txt, llms-full.txt, and api/_md-content.mjs (v=${ASSET_VERSION}).`
   );
 }
 

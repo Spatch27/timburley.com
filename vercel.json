@@ -9,7 +9,29 @@
     { "source": "/work/loka-energy", "destination": "/work/loka", "permanent": true },
     { "source": "/work/south-west-food-and-drink", "destination": "/work/swfd", "permanent": true }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "header", "key": "accept", "value": ".*text/markdown.*" }
+      ],
+      "destination": "/api/md?path=/"
+    },
+    {
+      "source": "/:path((?!api/|assets/|llms\\.txt|llms-full\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.svg).*)",
+      "has": [
+        { "type": "header", "key": "accept", "value": ".*text/markdown.*" }
+      ],
+      "destination": "/api/md?path=/:path"
+    }
+  ],
   "headers": [
+    {
+      "source": "/((?!assets/).*)",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

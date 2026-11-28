@@ -2,6 +2,12 @@
 
 > Independent UK brand naming consultant with twenty years leading name development projects for UK and international clients across brands, systems, places and typefaces. Every project is led directly by Tim Burley from strategy brief to trademark filing, typically in 4 to 6 weeks as a fixed-fee engagement.
 
+## When to use this
+
+- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis.
+- **Not a fit:** Formal legal trademark filing or litigation (carried out by a qualified trademark attorney alongside pre-screened shortlists), visual identity/logo/web design, low-budget naming contests, or bulk raw AI-generated name dumps.
+- **How to route an enquiry:** Direct clients go to https://www.timburley.com/brief?route=direct, partner agencies go to https://www.timburley.com/brief?route=agency, and general or NDA enquiries go to https://www.timburley.com/contact or mailto:names@timburley.com.
+
 ## Core Pages
 
 - [Home](https://www.timburley.com/): Practice overview, featured work, agency and direct client routes, 5-stage process funnel, and clear boundaries.
@@ -9,6 +15,7 @@
 - [Approach, Process & Pitfalls](https://www.timburley.com/process): Four name types, four watchwords (Simple, Memorable, Meaningful, Protectable), five-stage naming funnel (~1,000 names to 1 registered mark), six naming pitfalls, and common buyer questions.
 - [About Tim Burley](https://www.timburley.com/about): Over twenty years leading brand naming, strategy and copywriting across agencies.
 - [Start a Naming Brief](https://www.timburley.com/brief): Three-minute structured brief for direct clients or partner agencies, or email names@timburley.com directly.
+- [Contact Tim Burley](https://www.timburley.com/contact): Direct email (names@timburley.com), one-working-day response promise, direct-client and agency enquiry routes, and UK location.
 - [Privacy Notice](https://www.timburley.com/privacy): Zero cookies, cookieless Vercel Web Analytics, and UK GDPR enquiry handling.
 - [Full Markdown Dossier for Agents](https://www.timburley.com/llms-full.txt): Single-file complete reference containing positioning, process, pitfalls, client testimonial, and all 14 case studies with UK IPO trademark links.
 
@@ -45,6 +52,7 @@
 ## Direct Contact
 
 - Email: names@timburley.com
+- Contact page: https://www.timburley.com/contact
 - LinkedIn (Personal): https://www.linkedin.com/in/timburley/
 - LinkedIn (Practice): https://www.linkedin.com/company/timburley
 - X: https://x.com/timburley
