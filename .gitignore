@@ -16,3 +16,6 @@ TB images*
 .vercel
 .env
 .env.local
+
+# Node dependencies (used by proxy.mjs)
+node_modules/
