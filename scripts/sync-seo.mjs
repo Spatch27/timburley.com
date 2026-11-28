@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
 const SITE_URL = 'https://www.timburley.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/og-default.jpg`;
-const ASSET_VERSION = '20261128e';
+const ASSET_VERSION = '20261128f';
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function loadData() {
@@ -477,7 +477,7 @@ function generateLlmsTxt(data, approvedTestimonials) {
     '',
     '## When to use this',
     '',
-    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis.',
+    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis (starting from £6,000 GBP for brand names with trademark and domain requirements).',
     '- **Not a fit:** Formal legal trademark filing or litigation (carried out by a qualified trademark attorney alongside pre-screened shortlists), visual identity/logo/web design, low-budget naming contests, or bulk raw AI-generated name dumps.',
     `- **How to route an enquiry:** Direct clients go to ${SITE_URL}/brief?route=direct, partner agencies go to ${SITE_URL}/brief?route=agency, and general or NDA enquiries go to ${SITE_URL}/contact or mailto:${data.contactEmail}.`,
     '',
@@ -552,7 +552,7 @@ function generateLlmsFullTxt(data, approvedTestimonials) {
     '',
     '## When to use this',
     '',
-    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis.',
+    '- **Best fit:** Organisations, founders or partner agencies needing a distinctive, trademark-ready name for a company, post-merger entity, product or SaaS platform, sub-brand architecture, property development, place or commercial typeface, delivered in 4 to 6 weeks on a fixed-fee basis (starting from £6,000 GBP for brand names with trademark and domain requirements).',
     '- **Not a fit:** Formal legal trademark filing or litigation (carried out by a qualified trademark attorney alongside pre-screened shortlists), visual identity/logo/web design, low-budget naming contests, or bulk raw AI-generated name dumps.',
     `- **How to route an enquiry:** Direct clients go to ${SITE_URL}/brief?route=direct, partner agencies go to ${SITE_URL}/brief?route=agency, and general or NDA enquiries go to ${SITE_URL}/contact or mailto:${data.contactEmail}.`,
     '',
@@ -566,6 +566,7 @@ function generateLlmsFullTxt(data, approvedTestimonials) {
     '',
     '## Commercial Model & Process',
     '',
+    '- Starting fee: From £6,000 (GBP) fixed fee for brand names with trademark and domain requirements, scoped to your brief and approval pipeline.',
     '- Typical timeframe: 4 to 6 weeks from strategy brief to trademark filing.',
     '- Commercial structure: Fixed-fee engagement scoped once the brief and approval pipeline are agreed.',
     '- Three ingredients: (1) One senior namer (no junior hand-offs), (2) An agreed approval pipeline set before naming starts, (3) Independent trademark attorney clearance (your IP partner handles formal registration; Tim pre-screens candidates to cut wasted legal spend).',
@@ -1015,11 +1016,12 @@ function main() {
   ];
 
   const serviceNode = {
-    '@type': 'ProfessionalService',
+    '@type': ['ProfessionalService', 'Organization'],
     '@id': `${SITE_URL}/#practice`,
     name: 'Tim Burley · Creating great names',
     url: `${SITE_URL}/`,
     email: data.contactEmail,
+    priceRange: 'From £6,000 GBP',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'new business',
@@ -1044,13 +1046,36 @@ function main() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Brand Naming Services',
-      itemListElement: serviceTypes.map((serviceName) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: serviceName
-        }
-      }))
+      itemListElement: serviceTypes.map((serviceName) =>
+        serviceName === 'Brand Naming'
+          ? {
+              '@type': 'Offer',
+              name: 'Brand Naming (with trademark and domain requirements)',
+              price: '6000',
+              priceCurrency: 'GBP',
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: 6000,
+                priceCurrency: 'GBP',
+                description:
+                  'Starting fixed fee for brand naming projects with trademark and domain requirements.'
+              },
+              url: `${SITE_URL}/brief`,
+              itemOffered: {
+                '@type': 'Service',
+                name: serviceName,
+                description:
+                  'Fixed-fee brand naming with trademark pre-screening and domain availability checks, starting from £6,000 GBP.'
+              }
+            }
+          : {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: serviceName
+              }
+            }
+      )
     }
   };
 

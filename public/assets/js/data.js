@@ -573,7 +573,7 @@ window.TB_DATA = {
     {
       id: 'pricing',
       question: 'How much does a brand naming project cost?',
-      answer: 'Every engagement is quoted as a clear fixed fee based on the variables in your brief: the number of names and any existing brand architecture, whether it is for a company, product, service, place or other application, the depth of trademark clearance and international linguistic screening needed, domain and handle constraints (such as requiring an exact-match .com), the nature of the business including regulatory compliance requirements, stakeholder complexity and turnaround. Working directly with an independent specialist also keeps fees free of large-agency overheads. Once we agree those essentials and your approval pipeline, I send back a straightforward fixed-fee proposal before any work begins.'
+      answer: 'Brand naming projects with trademark and domain requirements start from £6,000 (GBP), quoted as a clear fixed fee based on the variables in your brief: the number of names and any existing brand architecture, whether it is for a company, product, service, place or other application, the depth of trademark clearance and international linguistic screening needed, domain and handle constraints (such as requiring an exact-match .com), the nature of the business including regulatory compliance requirements, stakeholder complexity and turnaround. Working directly with an independent specialist also keeps fees free of large-agency overheads. Once we agree those essentials and your approval pipeline, I send back a straightforward fixed-fee proposal before any work begins.'
     },
     {
       id: 'timeline',
