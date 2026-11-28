@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
 const SITE_URL = 'https://www.timburley.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/og-default.jpg`;
-const ASSET_VERSION = '20261128d';
+const ASSET_VERSION = '20261128e';
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function loadData() {
@@ -145,16 +145,22 @@ function bumpAssetVersions(html) {
 }
 
 function syncFooterLinks(html) {
-  return html.replace(
-    /(<h2 class="footer-heading">Direct Contact<\/h2>\s*<ul class="footer-links">)[\s\S]*?(<\/ul>)/,
-    `$1
+  return html
+    .replace('<a href="/" class="brand-mark" aria-label="Tim Burley home">', '<a href="/" class="brand-mark">')
+    .replace(
+      ' aria-label="Website Carbon rating A+, 0.03 grams of CO2 per view, cleaner than 96% of web pages globally"',
+      ''
+    )
+    .replace(
+      /(<h2 class="footer-heading">Direct Contact<\/h2>\s*<ul class="footer-links">)[\s\S]*?(<\/ul>)/,
+      `$1
             <li><a href="mailto:names@timburley.com">names@timburley.com</a></li>
             <li><a href="/brief">Guided Naming Brief →</a></li>
             <li><a href="/contact">Contact details</a></li>
             <li><a href="https://www.linkedin.com/in/timburley/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></li>
             <li><a href="https://x.com/timburley" target="_blank" rel="me noopener noreferrer">X ↗</a></li>
           $2`
-  );
+    );
 }
 
 function minifyCss(css) {
@@ -226,7 +232,7 @@ function renderSpecimenCardHtml(project, totalCount, showIndex = true) {
   const topLeftHtml = showIndex
     ? `\n            <span class="specimen-card__num">${project.num} / ${totalCount}</span>`
     : '';
-  return `          <a href="/work/${project.id}" class="specimen-card" aria-label="Read the naming story for ${escapeHtml(project.name)}">
+  return `          <a href="/work/${project.id}" class="specimen-card">
             <div class="specimen-card__top">${topLeftHtml}
               <span class="specimen-card__cat">${escapeHtml(project.category)}</span>
             </div>

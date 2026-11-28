@@ -100,7 +100,6 @@
     const link = document.createElement('a');
     link.href = `/work/${project.id}`;
     link.className = 'specimen-card';
-    link.setAttribute('aria-label', `Read the naming story for ${project.name}`);
     const topLeftHtml = showIndex
       ? `<span class="specimen-card__num">${project.num} / ${DATA.projects.length}</span>`
       : '';
