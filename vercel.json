@@ -10,7 +10,7 @@
     { "source": "/work/south-west-food-and-drink", "destination": "/work/swfd", "permanent": true }
   ],
   "proxy": {
-    "entrypoint": "proxy.mjs",
+    "entrypoint": "proxy.js",
     "matcher": [
       "/",
       "/((?!api/|assets/|llms\\.txt|llms-full\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.svg).*)"
