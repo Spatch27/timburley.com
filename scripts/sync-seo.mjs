@@ -1042,7 +1042,6 @@ function main() {
       'Independent UK brand naming consultancy creating distinctive, trademark-ready names for direct clients and partner agencies in 4 to 6 weeks.',
     founder: { '@id': `${SITE_URL}/#person` },
     areaServed: ['United Kingdom', 'International'],
-    serviceType: serviceTypes,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Brand Naming Services',
@@ -1078,17 +1077,6 @@ function main() {
       )
     }
   };
-
-  if (leadTestimonial) {
-    serviceNode.review = {
-      '@type': 'Review',
-      reviewBody: stripTags(leadTestimonial.quote).replace(/^[“"]|[”"]$/g, ''),
-      author: {
-        '@type': 'Organization',
-        name: `${leadTestimonial.author}, ${leadTestimonial.role}`
-      }
-    };
-  }
 
   // 1. Homepage (public/index.html)
   {
@@ -1374,7 +1362,7 @@ function main() {
 
     const tmClasses = formatTrademarkClasses(project.trademarkClasses);
     const creativeWorkNode = {
-      '@type': 'CreativeWork',
+      '@type': ['Article', 'CreativeWork'],
       name: `${project.name} Brand Naming Case Study`,
       headline: `How ${project.name} came to be`,
       description: stripTags(project.summary),
@@ -1382,7 +1370,18 @@ function main() {
       datePublished: `${project.launchDate}-01-01`,
       inLanguage: 'en-GB',
       image: ogImage,
-      author: { '@id': `${SITE_URL}/#person` },
+      author: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: 'Tim Burley',
+        url: `${SITE_URL}/about`
+      },
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#practice`,
+        name: 'Tim Burley · Creating great names',
+        url: `${SITE_URL}/`
+      },
       about: project.category,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       keywords: `${project.name}, ${project.category} brand naming, ${project.scope}, UK brand naming consultant${tmClasses ? `, UK IPO Nice ${tmClasses}` : ''}`

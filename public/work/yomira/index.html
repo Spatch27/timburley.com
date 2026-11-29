@@ -32,7 +32,10 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CreativeWork",
+        "@type": [
+          "Article",
+          "CreativeWork"
+        ],
         "name": "Yomira Brand Naming Case Study",
         "headline": "How Yomira came to be",
         "description": "A bespoke, ownable start-up name for a luxury superyacht charter company serving high-net-worth and ultra-high-net-worth clients worldwide.",
@@ -41,7 +44,16 @@
         "inLanguage": "en-GB",
         "image": "https://www.timburley.com/assets/images/work/yomira-hero.jpg",
         "author": {
-          "@id": "https://www.timburley.com/#person"
+          "@type": "Person",
+          "@id": "https://www.timburley.com/#person",
+          "name": "Tim Burley",
+          "url": "https://www.timburley.com/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.timburley.com/#practice",
+          "name": "Tim Burley · Creating great names",
+          "url": "https://www.timburley.com/"
         },
         "about": "Luxury",
         "isPartOf": {

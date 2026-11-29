@@ -32,7 +32,10 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CreativeWork",
+        "@type": [
+          "Article",
+          "CreativeWork"
+        ],
         "name": "South West Food & Drink Brand Naming Case Study",
         "headline": "How South West Food & Drink came to be",
         "description": "A unifying regional brand name championing food and drink across the South West of England, proving that sometimes the obvious solution is the right one.",
@@ -41,7 +44,16 @@
         "inLanguage": "en-GB",
         "image": "https://www.timburley.com/assets/images/og-default.jpg",
         "author": {
-          "@id": "https://www.timburley.com/#person"
+          "@type": "Person",
+          "@id": "https://www.timburley.com/#person",
+          "name": "Tim Burley",
+          "url": "https://www.timburley.com/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.timburley.com/#practice",
+          "name": "Tim Burley · Creating great names",
+          "url": "https://www.timburley.com/"
         },
         "about": "Public sector",
         "isPartOf": {
