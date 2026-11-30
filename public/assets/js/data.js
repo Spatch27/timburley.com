@@ -20,7 +20,7 @@ window.TB_DATA = {
       id: 'rd',
       featured: true,
       isPlaceholder: false,
-      quote: '“We know how hard name development is to get right. We work with Tim because the process is consistently smooth and clients are always delighted with the results.”',
+      quote: '“Naming is an adventure into unknown territory, and bringing everyone along for the journey is most of the challenge. Tim is the guide you want leading the way: co-creative, thorough and impossible to rattle.”',
       author: 'Robin Jaffray & Tim Doust',
       role: 'R&D Partners',
       projectLabel: 'Cora · Yomira',
