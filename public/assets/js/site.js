@@ -292,9 +292,6 @@
       <section class="hero" style="padding-bottom:2.75rem;">
         <div class="container">
           <a href="/work" class="case-crumb">← All ${DATA.projects.length} named projects</a>
-          <div class="case-header-row">
-            <span class="eyebrow">${project.num} / ${DATA.projects.length} · ${project.launchDate} · ${project.category}</span>
-          </div>
           <h1 class="h-display" style="margin-bottom:1.15rem;">${project.name}</h1>
           <p class="lead" style="margin:0;">${project.summary}</p>
         </div>
@@ -342,25 +339,21 @@
 
             <div>
               <div class="case-story-block">
-                <span class="eyebrow">01 · The Brief</span>
                 <h2>The challenge</h2>
                 <p>${project.brief}</p>
               </div>
 
               <div class="case-story-block">
-                <span class="eyebrow">02 · The Story</span>
                 <h2>Inside the naming process</h2>
                 <p>${project.story}</p>
               </div>
 
               <div class="case-story-block">
-                <span class="eyebrow">03 · Process &amp; Decision</span>
                 <h2>Steering alignment &amp; clearance</h2>
                 <p>${project.processNote}</p>
               </div>
 
               <div class="case-story-block">
-                <span class="eyebrow">04 · The Outcome</span>
                 <h2>Why the name works</h2>
                 <p>${project.outcome}</p>
               </div>
@@ -378,7 +371,6 @@
           ? `
       <section class="section section--stone">
         <div class="container container--narrow">
-          <span class="eyebrow" style="display:block; margin-bottom:1.25rem;">Client &amp; Partner Perspective</span>
           <div id="case-testimonial-slot"></div>
         </div>
       </section>`
@@ -388,12 +380,12 @@
       <section class="section section--flush-top" style="padding-block:0;">
         <nav class="case-pager" aria-label="Previous and next naming projects">
           <a href="/work/${prev.id}" class="case-pager__link">
-            <span class="eyebrow">← Previous · ${prev.num} / ${DATA.projects.length}</span>
+            <span class="case-pager__label">← Previous project</span>
             <span class="case-pager__name">${prev.name}</span>
             <span class="muted" style="font-size:0.9rem;">${prev.sector}</span>
           </a>
           <a href="/work/${next.id}" class="case-pager__link case-pager__link--next">
-            <span class="eyebrow">Next · ${next.num} / ${DATA.projects.length} →</span>
+            <span class="case-pager__label">Next project →</span>
             <span class="case-pager__name">${next.name}</span>
             <span class="muted" style="font-size:0.9rem;">${next.sector}</span>
           </a>

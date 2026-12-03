@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
 const SITE_URL = 'https://www.timburley.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/og-default.jpg`;
-const ASSET_VERSION = '20261130a';
+const ASSET_VERSION = '20261203b';
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function loadData() {
@@ -150,6 +150,10 @@ function syncFooterLinks(html) {
     .replace(
       ' aria-label="Website Carbon rating A+, 0.03 grams of CO2 per view, cleaner than 96% of web pages globally"',
       ''
+    )
+    .replace(
+      '<p class="eyebrow" style="margin-bottom:0.85rem;">Creating great names</p>',
+      '<p class="footer-brand__tag">Creating great names</p>'
     )
     .replace(
       /(<h2 class="footer-heading">Direct Contact<\/h2>\s*<ul class="footer-links">)[\s\S]*?(<\/ul>)/,
@@ -360,7 +364,6 @@ function renderCaseStudyMain(project, idx, projects, approvedTestimonials) {
     ? `
     <section class="section section--stone">
       <div class="container container--narrow">
-        <span class="eyebrow" style="display:block; margin-bottom:1.25rem;">Client &amp; Partner Perspective</span>
         <div id="case-testimonial-slot">
 ${renderTestimonialCardHtml(testimonial)}
         </div>
@@ -372,9 +375,6 @@ ${renderTestimonialCardHtml(testimonial)}
     <section class="hero" style="padding-bottom:2.75rem;">
       <div class="container">
         <a href="/work" class="case-crumb">← All ${projects.length} named projects</a>
-        <div class="case-header-row">
-          <span class="eyebrow">${escapeHtml(project.num)} / ${projects.length} · ${escapeHtml(project.launchDate)} · ${escapeHtml(project.category)}</span>
-        </div>
         <h1 class="h-display" style="margin-bottom:1.15rem;">${escapeHtml(project.name)}</h1>
         <p class="lead" style="margin:0;">${project.summary}</p>
       </div>
@@ -420,25 +420,21 @@ ${visualStageHtml}        <dl class="case-meta-ledger">
 
           <div>
             <div class="case-story-block">
-              <span class="eyebrow">01 · The Brief</span>
               <h2>The challenge</h2>
               <p>${project.brief}</p>
             </div>
 
             <div class="case-story-block">
-              <span class="eyebrow">02 · The Story</span>
               <h2>Inside the naming process</h2>
               <p>${project.story}</p>
             </div>
 
             <div class="case-story-block">
-              <span class="eyebrow">03 · Process &amp; Decision</span>
               <h2>Steering alignment &amp; clearance</h2>
               <p>${project.processNote}</p>
             </div>
 
             <div class="case-story-block">
-              <span class="eyebrow">04 · The Outcome</span>
               <h2>Why the name works</h2>
               <p>${project.outcome}</p>
             </div>
@@ -454,11 +450,11 @@ ${visualStageHtml}        <dl class="case-meta-ledger">
     <section class="section section--flush-top" style="padding-block:0;">
       <nav class="case-pager" aria-label="Previous and next naming projects">
         <a href="/work/${prev.id}" class="case-pager__link">
-          <span class="eyebrow">← Previous project · ${escapeHtml(prev.num)}</span>
+          <span class="case-pager__label">← Previous project</span>
           <span class="case-pager__name">${escapeHtml(prev.name)}</span>
         </a>
         <a href="/work/${next.id}" class="case-pager__link case-pager__link--next">
-          <span class="eyebrow">Next project · ${escapeHtml(next.num)} →</span>
+          <span class="case-pager__label">Next project →</span>
           <span class="case-pager__name">${escapeHtml(next.name)}</span>
         </a>
       </nav>
